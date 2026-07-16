@@ -1,0 +1,53 @@
+# Executables
+*.exe
+*.out
+*.app
+
+# Object files
+*.o
+*.obj
+
+# Libraries
+*.lib
+*.dll
+*.so
+*.a
+
+# Build directories
+build/
+Build/
+bin/
+obj/
+out/
+
+# CMake files (if using CMake)
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj*
+*.user
+
+# VS Code
+.vscode/
+
+# Debug symbols
+*.pdb
+*.ilk
+*.dSYM/
+
+# Logs and temporary files
+*.log
+*.tmp
+temp.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Your files
+gxx.ps1
