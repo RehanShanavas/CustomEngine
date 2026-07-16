@@ -25,7 +25,7 @@ public:
         };
 
         yaw = -135.0f;
-        pitch = -35.264f;
+        pitch = -45.0f;
     }
 
 
@@ -52,6 +52,22 @@ public:
 
 
         return glm::normalize(direction);
+    }
+
+    glm::vec3 FrontXZ()
+    {
+        glm::vec3 direction;
+
+        direction.x = cos(glm::radians(yaw));
+        direction.y = 0;
+        direction.z = sin(glm::radians(yaw));
+
+        return glm::normalize(direction);
+    }
+
+    glm::vec3 RightXZ()
+    {
+        return glm::normalize(glm::cross(FrontXZ(), glm::vec3(0,1,0)));
     }
 
 
