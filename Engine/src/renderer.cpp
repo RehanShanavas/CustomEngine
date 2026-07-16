@@ -1,5 +1,6 @@
 #include "renderer.h"
 #include "controller.h"
+#include <GLFW/glfw3.h>
 
 Renderer::Renderer()
 {
@@ -89,29 +90,39 @@ glm::mat4 Renderer::CreateModel()
 
     model = glm::scale(
         model,
-        glm::vec3(1.0f,1.2f,1.0f)
+        glm::vec3(1.0f,1.0f,1.0f)
     );
 
     return model;
 }
 
-glm::mat4 Renderer::CreateProjection()
+glm::mat4 Renderer::CreateProjection(float aspect)
 {
+    float size = 10.0f;
+
     return glm::ortho(
-        -10.0f, // left
-         10.0f, // right
-        -10.0f, // bottom
-         10.0f, // top
-         0.1f, // near
-        100.0f // far
+        -size * aspect,
+         size * aspect,
+        -size,
+         size,
+         0.1f,
+         100.0f
     );
 }
-
 void Renderer::UploadMatrices(Shader& shader)
 {
     glm::mat4 model = CreateModel();
     glm::mat4 view = camera.View();
-    glm::mat4 projection = CreateProjection();
+    // glm::mat4 projection = CreateProjection();
+
+    int width, height;
+    glfwGetFramebufferSize(
+        glfwGetCurrentContext(),
+        &width,
+        &height
+    );
+    float aspect = (float)width / height;
+    glm::mat4 projection = CreateProjection(aspect);
 
     glUniformMatrix4fv(
         glGetUniformLocation(shader.ID,"model"),

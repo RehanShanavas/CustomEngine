@@ -7,6 +7,15 @@
 #include "renderer.h"
 #include "controller.h"
 
+void framebuffer_size_callback(
+    GLFWwindow* window,
+    int width,
+    int height
+)
+{
+    glViewport(0, 0, width, height);
+}
+
 bool InitializeOpenGL(GLFWwindow*& window)
 {
     if (!glfwInit())
@@ -38,6 +47,11 @@ bool InitializeOpenGL(GLFWwindow*& window)
     }
 
     glfwMakeContextCurrent(window);
+
+    glfwSetFramebufferSizeCallback(
+        window,
+        framebuffer_size_callback
+    );
 
     glewExperimental = GL_TRUE;
 

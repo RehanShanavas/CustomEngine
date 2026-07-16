@@ -25,7 +25,7 @@ private:
     unsigned int EBO;
 
     glm::mat4 CreateModel();
-    glm::mat4 CreateProjection();
+    glm::mat4 CreateProjection(float aspect);
 
     void UploadMatrices(Shader& shader);
 };
