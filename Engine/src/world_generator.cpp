@@ -1,4 +1,6 @@
 #include "world_generator.h"
+#include "utils/color_utils.h"
+#include "utils/noise.h"
 
 #include <random>
 
@@ -12,12 +14,12 @@ World WorldGenerator::GenerateGrid(
 
 
     std::random_device rd;
-    std::mt19937 generator(rd());
+    std::mt19937 generator(rd()); // rd() generates a random seed for the Mersenne Twister engine
 
     std::uniform_real_distribution<float> randomColor(0.0f, 1.0f);
 
 
-    float tileSize = 0.8f;
+    float tileSize = 1.0f;
     float spacing = 1.0f;
 
 
@@ -32,12 +34,8 @@ World WorldGenerator::GenerateGrid(
             float xpos = x * spacing;
             float zpos = z * spacing;
 
-
-            glm::vec3 color(
-                randomColor(generator),
-                randomColor(generator),
-                randomColor(generator)
-            );
+            float value = Noise::Perlin(x * 0.05f, z * 0.05f);
+            glm::vec3 color = ColorUtils::TerrainColor(value);
 
 
             world.vertices.push_back(

@@ -78,7 +78,7 @@ int main()
     Renderer renderer;
     renderer.Initialize();
 
-    World world = WorldGenerator::GenerateGrid(10, 10);
+    World world = WorldGenerator::GenerateGrid(30, 30);
     renderer.LoadWorld(world);
 
     Shader shader(

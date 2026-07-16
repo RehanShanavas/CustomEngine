@@ -6,6 +6,7 @@
 Camera camera;
 
 float speed = 5.0f;
+float speedChangeRate = 2.0f;
 
 float deltaTime = 0.0f;
 float lastFrame = 0.0f;
@@ -50,7 +51,14 @@ void Controller::Update(GLFWwindow* window)
     if (glfwGetKey(window, GLFW_KEY_D))
         movementDirection += lastRightRecorded;
 
-    if (glm::length(movementDirection) > 0.0f)
+    if (glm::length(movementDirection) > 0.0f) {
         movementDirection = glm::normalize(movementDirection);
         camera.position += movementDirection * velocity;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_UP))
+        speed += speedChangeRate * deltaTime;
+
+    if (glfwGetKey(window, GLFW_KEY_DOWN))
+        speed -= speedChangeRate * deltaTime;
 }
