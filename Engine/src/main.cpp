@@ -7,6 +7,7 @@
 #include "renderer.h"
 #include "controller.h"
 #include "world_generator.h"
+#include "worldgen/grass_renderer.h"
 
 void framebuffer_size_callback(
     GLFWwindow* window,
@@ -63,7 +64,7 @@ bool InitializeOpenGL(GLFWwindow*& window)
         return false;
     }
 
-    glEnable(GL_DEPTH_TEST);
+    // glEnable(GL_DEPTH_TEST);
 
     return true;
 }
@@ -78,28 +79,39 @@ int main()
     Renderer renderer;
     renderer.Initialize();
 
+    GrassRenderer grassRenderer;
+    grassRenderer.Initialize();
+
     World world = WorldGenerator::GenerateGrid(30, 30);
     renderer.LoadWorld(world);
+
+    grassRenderer.LoadInstances(world.grassInstances);
 
     Shader shader(
         "Engine/shaders/vertex.glsl",
         "Engine/shaders/fragment.glsl"
     );
 
+    Shader grassShader(
+        "Engine/shaders/grass_vertex.glsl",
+        "Engine/shaders/grass_fragment.glsl"
+    );
+
     while (!glfwWindowShouldClose(window))
     {
         Controller::UpdateTime();
-
         Controller::Update(window);
 
         renderer.Render(shader);
+
+        grassRenderer.Render(grassShader);
 
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
 
     renderer.Cleanup();
-
+    grassRenderer.Cleanup();
     glfwTerminate();
 
     return 0;

@@ -1,8 +1,23 @@
 #include "world_generator.h"
-#include "utils/color_utils.h"
-#include "utils/noise.h"
 
+#include <iostream>
 #include <random>
+
+#include "utils/noise.h"
+#include "utils/color_utils.h"
+#include "worldgen/wind.h"
+
+
+static float RandomFloat(float min, float max)
+{
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+
+    std::uniform_real_distribution<float> dist(min, max);
+
+    return dist(gen);
+}
+
 
 
 World WorldGenerator::GenerateGrid(
@@ -13,17 +28,11 @@ World WorldGenerator::GenerateGrid(
     World world;
 
 
-    std::random_device rd;
-    std::mt19937 generator(rd()); // rd() generates a random seed for the Mersenne Twister engine
-
-    std::uniform_real_distribution<float> randomColor(0.0f, 1.0f);
-
-
-    float tileSize = 1.0f;
-    float spacing = 1.0f;
+    float tileSize = 0.95f;
 
 
     unsigned int vertexIndex = 0;
+
 
 
     for(int x = 0; x < width; x++)
@@ -31,52 +40,63 @@ World WorldGenerator::GenerateGrid(
         for(int z = 0; z < height; z++)
         {
 
-            float xpos = x * spacing;
-            float zpos = z * spacing;
+            float noiseValue =
+                Noise::Perlin(
+                    x * 0.05f,
+                    z * 0.05f
+                );
 
-            float value = Noise::Perlin(x * 0.05f, z * 0.05f);
-            glm::vec3 color = ColorUtils::TerrainColor(value);
+
+
+            glm::vec3 color =
+                ColorUtils::TerrainColor(
+                    noiseValue
+                );
+
+
+
+            float xpos = x;
+            float zpos = z;
+
+
+
+            // =========================
+            // Terrain
+            // =========================
+
+            world.vertices.push_back(
+            {
+                {xpos,0,zpos},
+                color
+            });
 
 
             world.vertices.push_back(
-                {
-                    {xpos,0,zpos},
-                    color
-                }
-            );
+            {
+                {xpos + tileSize,0,zpos},
+                color
+            });
 
 
             world.vertices.push_back(
-                {
-                    {xpos + tileSize,0,zpos},
-                    color
-                }
-            );
+            {
+                {xpos + tileSize,0,zpos + tileSize},
+                color
+            });
 
 
             world.vertices.push_back(
-                {
-                    {xpos + tileSize,0,zpos + tileSize},
-                    color
-                }
-            );
+            {
+                {xpos,0,zpos + tileSize},
+                color
+            });
 
 
-            world.vertices.push_back(
-                {
-                    {xpos,0,zpos + tileSize},
-                    color
-                }
-            );
 
-
-            // first triangle
             world.indices.push_back(vertexIndex + 0);
             world.indices.push_back(vertexIndex + 1);
             world.indices.push_back(vertexIndex + 2);
 
-
-            // second triangle
             world.indices.push_back(vertexIndex + 2);
             world.indices.push_back(vertexIndex + 3);
             world.indices.push_back(vertexIndex + 0);
@@ -84,7 +104,102 @@ World WorldGenerator::GenerateGrid(
 
             vertexIndex += 4;
 
+
+
+            // =========================
+            // Grass
+            // =========================
+
+            if(noiseValue > 0.25f)
+            {
+
+                int grassAmount = 40;
+
+
+                for(int i = 0; i < grassAmount; i++)
+                {
+
+                    GrassInstance instance;
+
+
+
+                    // position
+
+                    instance.position =
+                    {
+                        x + RandomFloat(0.05f,0.95f),
+                        0.05f,
+                        z + RandomFloat(0.05f,0.95f)
+                    };
+
+
+
+                    // random facing
+
+                    instance.rotation =
+                        RandomFloat(
+                            0.0f,
+                            6.283185f
+                        );
+
+
+
+                    // size variation
+
+                    instance.scale =
+                        RandomFloat(
+                            0.8f,
+                            1.2f
+                        );
+
+
+
+                    // grass color
+
+                    instance.color =
+                    {
+                        0.1f,
+                        RandomFloat(0.5f,0.8f),
+                        0.1f
+                    };
+
+
+
+                    // large scale wind direction
+
+                    instance.windOffset =
+                        Wind::Direction(
+                            instance.position.x,
+                            instance.position.z
+                        );
+
+
+
+                    // convert noise -1..1 into 0..1
+
+                    instance.windStrength =
+                    (
+                        Wind::Map(
+                            instance.position.x,
+                            instance.position.z
+                        )
+                        + 1.0f
+                    )
+                    *
+                    0.5f;
+
+
+
+                    world.grassInstances.push_back(
+                        instance
+                    );
+
+                }
+
+            }
+
         }
+
     }
 
 

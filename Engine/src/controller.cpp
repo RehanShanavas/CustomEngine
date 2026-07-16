@@ -5,7 +5,7 @@
 
 Camera camera;
 
-float speed = 5.0f;
+float speed = 8.0f;
 float speedChangeRate = 2.0f;
 
 float deltaTime = 0.0f;

@@ -14,14 +14,17 @@ public:
     float yaw;
     float pitch;
 
+    float zoom = 10.0f;
+
+    float camera_distance = 10.0f;
 
     Camera()
     {
         position =
         {
-            10.0f,
-            10.0f,
-            10.0f
+            camera_distance,
+            camera_distance,
+            camera_distance
         };
 
         yaw = -135.0f;

@@ -101,7 +101,7 @@ glm::mat4 Renderer::CreateModel()
 
 glm::mat4 Renderer::CreateProjection(float aspect)
 {
-    float size = 10.0f;
+    float size = camera.zoom;
 
     return glm::ortho(
         -size * aspect,
