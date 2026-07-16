@@ -64,8 +64,8 @@ int main()
     renderer.Initialize();
 
     Shader shader(
-        "shaders/vertex.glsl",
-        "shaders/fragment.glsl"
+        "Engine/shaders/vertex.glsl",
+        "Engine/shaders/fragment.glsl"
     );
 
     while (!glfwWindowShouldClose(window))

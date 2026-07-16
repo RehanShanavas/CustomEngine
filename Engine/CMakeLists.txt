@@ -11,10 +11,13 @@ find_package(glm REQUIRED)
 add_executable(
     CubeEngine
     src/main.cpp
+    src/renderer.cpp
+    src/controller.cpp
 )
 
 target_link_libraries(
     CubeEngine
     glfw
     OpenGL::GL
+    glm::glm
 )
