@@ -6,6 +6,7 @@
 #include "shader.h"
 #include "renderer.h"
 #include "controller.h"
+#include "world_generator.h"
 
 void framebuffer_size_callback(
     GLFWwindow* window,
@@ -76,6 +77,9 @@ int main()
 
     Renderer renderer;
     renderer.Initialize();
+
+    World world = WorldGenerator::GenerateGrid(10, 10);
+    renderer.LoadWorld(world);
 
     Shader shader(
         "Engine/shaders/vertex.glsl",
