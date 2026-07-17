@@ -25,7 +25,7 @@ glm::vec2 Direction(float x,float z)
 {
     glm::vec2 direction =
     {
-        1.0f,  // X wind
+        1.0f,   // X wind
         -1.0f   // Z wind
     };
 

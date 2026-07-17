@@ -7,8 +7,6 @@ layout(location = 1) in vec3 instancePos;
 layout(location = 2) in float rotation;
 layout(location = 3) in float scale;
 layout(location = 4) in vec3 instanceColor;
-layout(location = 5) in vec2 instanceWind;
-layout(location = 6) in float instanceWindStrength;
 
 
 out vec3 color;
@@ -71,54 +69,6 @@ void main()
             0.0,
             1.0
         );
-
-
-
-    /*
-        Slow gust.
-
-        Avoids fast shaking.
-    */
-
-    float gust =
-        0.8 +
-        0.2 *
-        sin(
-            time * 0.25
-            +
-            instancePos.x * 0.05
-            +
-            instancePos.z * 0.05
-        );
-
-
-
-    /*
-        Wind strength.
-
-        Only bends upper parts.
-    */
-
-    float bend =
-        instanceWindStrength
-        *
-        gust
-        *
-        height
-        *
-        0.8;
-
-
-
-    /*
-        Apply world wind direction.
-
-        All blades now move together.
-    */
-
-    pos.x += instanceWind.x * bend;
-
-    pos.z += instanceWind.y * bend;
 
 
 

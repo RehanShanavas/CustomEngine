@@ -32,6 +32,7 @@ bool InitializeOpenGL(GLFWwindow*& window)
         GLFW_OPENGL_PROFILE,
         GLFW_OPENGL_CORE_PROFILE
     );
+    glfwWindowHint(GLFW_SAMPLES, 4);
 
     window = glfwCreateWindow(
         800,
@@ -64,7 +65,8 @@ bool InitializeOpenGL(GLFWwindow*& window)
         return false;
     }
 
-    // glEnable(GL_DEPTH_TEST);
+    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_MULTISAMPLE);
 
     return true;
 }

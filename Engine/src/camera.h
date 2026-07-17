@@ -14,7 +14,7 @@ public:
     float yaw;
     float pitch;
 
-    float zoom = 10.0f;
+    float zoom = 5.0f;
 
     float camera_distance = 10.0f;
 

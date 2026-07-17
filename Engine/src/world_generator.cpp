@@ -8,14 +8,12 @@
 #include "worldgen/wind.h"
 
 
-static float RandomFloat(float min, float max)
+static std::mt19937 rng(std::random_device{}());
+static std::uniform_real_distribution<float> dist(0.0f, 1.0f);
+
+float RandomFloat(float min, float max)
 {
-    static std::random_device rd;
-    static std::mt19937 gen(rd());
-
-    std::uniform_real_distribution<float> dist(min, max);
-
-    return dist(gen);
+    return min + (max - min) * dist(rng);
 }
 
 
@@ -28,7 +26,7 @@ World WorldGenerator::GenerateGrid(
     World world;
 
 
-    float tileSize = 0.95f;
+    float tileSize = 1.0f;
 
 
     unsigned int vertexIndex = 0;
@@ -128,7 +126,7 @@ World WorldGenerator::GenerateGrid(
                     instance.position =
                     {
                         x + RandomFloat(0.05f,0.95f),
-                        0.05f,
+                        0.0f,
                         z + RandomFloat(0.05f,0.95f)
                     };
 
@@ -136,11 +134,11 @@ World WorldGenerator::GenerateGrid(
 
                     // random facing
 
-                    instance.rotation =
-                        RandomFloat(
-                            0.0f,
-                            6.283185f
-                        );
+                    instance.rotation = 45.0f;
+                        // RandomFloat(
+                        //     0.0f,
+                        //     6.283185f
+                        // );
 
 
 

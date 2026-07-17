@@ -2,6 +2,8 @@
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
+#include <random>
+
 
 #include "grass_renderer.h"
 #include "../controller.h"
@@ -10,6 +12,14 @@
 
 #include <cstddef>
 
+
+static std::mt19937 rng(std::random_device{}());
+static std::uniform_real_distribution<float> dist(0.0f, 1.0f);
+
+float RandomFloat(float min, float max)
+{
+    return min + (max - min) * dist(rng);
+}
 
 GrassRenderer::GrassRenderer()
 {
@@ -24,7 +34,8 @@ GrassRenderer::GrassRenderer()
 
 void GrassRenderer::Initialize()
 {
-    float h = 0.2f;
+    float h = 0.4f;
+    float random = RandomFloat(0.2f, 1.3f);
 
     float blade[] =
     {
@@ -194,47 +205,47 @@ void GrassRenderer::Initialize()
 
 
 
-    // Wind direction
+    // // Wind direction
 
-    glVertexAttribPointer(
-        5,
-        2,
-        GL_FLOAT,
-        GL_FALSE,
-        sizeof(GrassInstance),
-        (void*)offsetof(GrassInstance, windOffset)
-    );
+    // glVertexAttribPointer(
+    //     5,
+    //     2,
+    //     GL_FLOAT,
+    //     GL_FALSE,
+    //     sizeof(GrassInstance),
+    //     (void*)offsetof(GrassInstance, windOffset)
+    // );
 
-    glEnableVertexAttribArray(5);
+    // glEnableVertexAttribArray(5);
 
-    glVertexAttribDivisor(
-        5,
-        1
-    );
-
-
-
-    // Wind strength
-
-    glVertexAttribPointer(
-        6,
-        1,
-        GL_FLOAT,
-        GL_FALSE,
-        sizeof(GrassInstance),
-        (void*)offsetof(GrassInstance, windStrength)
-    );
-
-    glEnableVertexAttribArray(6);
-
-    glVertexAttribDivisor(
-        6,
-        1
-    );
+    // glVertexAttribDivisor(
+    //     5,
+    //     1
+    // );
 
 
 
-    glBindVertexArray(0);
+    // // Wind strength
+
+    // glVertexAttribPointer(
+    //     6,
+    //     1,
+    //     GL_FLOAT,
+    //     GL_FALSE,
+    //     sizeof(GrassInstance),
+    //     (void*)offsetof(GrassInstance, windStrength)
+    // );
+
+    // glEnableVertexAttribArray(6);
+
+    // glVertexAttribDivisor(
+    //     6,
+    //     1
+    // );
+
+
+
+    // glBindVertexArray(0);
 }
 
 
