@@ -16,7 +16,7 @@
 static std::mt19937 rng(std::random_device{}());
 static std::uniform_real_distribution<float> dist(0.0f, 1.0f);
 
-float RandomFloat(float min, float max)
+static float RandomFloat(float min, float max)
 {
     return min + (max - min) * dist(rng);
 }
@@ -34,8 +34,7 @@ GrassRenderer::GrassRenderer()
 
 void GrassRenderer::Initialize()
 {
-    float h = 0.4f;
-    float random = RandomFloat(0.2f, 1.3f);
+    float h = RandomFloat(0.2f, 0.3f);
 
     float blade[] =
     {

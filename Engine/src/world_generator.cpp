@@ -11,7 +11,7 @@
 static std::mt19937 rng(std::random_device{}());
 static std::uniform_real_distribution<float> dist(0.0f, 1.0f);
 
-float RandomFloat(float min, float max)
+static float RandomFloat(float min, float max)
 {
     return min + (max - min) * dist(rng);
 }
