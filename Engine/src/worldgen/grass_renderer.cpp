@@ -34,41 +34,68 @@ GrassRenderer::GrassRenderer()
 
 void GrassRenderer::Initialize()
 {
-    float h = RandomFloat(0.2f, 0.3f);
+    float h = RandomFloat(0.2f, 0.3f)/3.2f;
 
     float blade[] =
     {
-        // Bottom -> Middle
+        // Segment 0
+        -0.05f, h*0, 0.0f,
+        0.05f, h*0, 0.0f,
+        0.045f,h*1, 0.0f,
 
-        -0.05f, 0.0f, 0.0f,
-         0.05f, 0.0f, 0.0f,
-         0.04f, h,    0.0f,
-
-        -0.05f, 0.0f, 0.0f,
-         0.04f, h,    0.0f,
-        -0.04f, h,    0.0f,
-
-
-        // Middle -> Upper
-
-        -0.04f, h,    0.0f,
-         0.04f, h,    0.0f,
-         0.025f, h*2, 0.0f,
-
-        -0.04f, h,    0.0f,
-         0.025f, h*2, 0.0f,
-        -0.025f, h*2, 0.0f,
+        -0.05f, h*0, 0.0f,
+        0.045f,h*1, 0.0f,
+        -0.045f,h*1, 0.0f,
 
 
-        // Upper -> Tip
+        // Segment 1
+        -0.045f,h*1,0.0f,
+        0.045f,h*1,0.0f,
+        0.038f,h*2,0.0f,
 
-        -0.025f, h*2, 0.0f,
-         0.025f, h*2, 0.0f,
-         0.0f, h*3, 0.0f,
+        -0.045f,h*1,0.0f,
+        0.038f,h*2,0.0f,
+        -0.038f,h*2,0.0f,
 
-        -0.025f, h*2, 0.0f,
-         0.0f, h*3, 0.0f,
-        -0.025f, h*3, 0.0f
+
+        // Segment 2
+        -0.038f,h*2,0.0f,
+        0.038f,h*2,0.0f,
+        0.030f,h*3,0.0f,
+
+        -0.038f,h*2,0.0f,
+        0.030f,h*3,0.0f,
+        -0.030f,h*3,0.0f,
+
+
+        // Segment 3
+        -0.030f,h*3,0.0f,
+        0.030f,h*3,0.0f,
+        0.020f,h*4,0.0f,
+
+        -0.030f,h*3,0.0f,
+        0.020f,h*4,0.0f,
+        -0.020f,h*4,0.0f,
+
+
+        // Segment 4
+        -0.020f,h*4,0.0f,
+        0.020f,h*4,0.0f,
+        0.012f,h*5,0.0f,
+
+        -0.020f,h*4,0.0f,
+        0.012f,h*5,0.0f,
+        -0.012f,h*5,0.0f,
+
+
+        // Segment 5 (tip)
+        -0.012f,h*5,0.0f,
+        0.012f,h*5,0.0f,
+        0.000f,h*6,0.0f,
+
+        -0.012f,h*5,0.0f,
+        0.000f,h*6,0.0f,
+        -0.010f,h*6,0.0f
     };
 
 
@@ -387,7 +414,7 @@ void GrassRenderer::Render(
     glDrawArraysInstanced(
         GL_TRIANGLES,
         0,
-        18,
+        36,
         instanceCount
     );
 
